@@ -4,6 +4,9 @@ export { compatibilityData, getCompatibility, type Compatibility } from './compa
 export { celebritiesByMBTI, getCelebrities, type Celebrity } from './celebrities';
 export { externalLinks, getLinksByCategory, getAllCategories, type ExternalLink } from './external-links';
 
+import { compatibilityData } from './compatibility';
+import { celebritiesByMBTI } from './celebrities';
+
 // MBTI 유형 목록 (드롭다운에서 사용)
 export const MBTI_LIST = [
   'INTJ', 'INTP', 'ENTJ', 'ENTP',
