@@ -11,7 +11,10 @@
       "Bash(tree:*)",
       "Bash(npm run dev:*)",
       "Bash(git commit -m \"$(cat <<''EOF''\nfeat: Step 1 완료 - Next.js 프로젝트 초기 설정\n\n- Next.js 16.0.7 + TypeScript 프로젝트 생성\n- Tailwind CSS v4 설정 완료\n- shadcn/ui 초기화 (New York 스타일, Neutral 컬러)\n- App Router 구조로 프로젝트 구성\n- 개발 서버 정상 동작 확인 (http://localhost:3000)\n- 작업절차서 Step 1 체크리스트 완료\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
-      "Bash(npx tsx:*)"
+      "Bash(npx tsx:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nfeat: Step 2 완료 - MBTI 정적 데이터 생성\n\n- MBTI 16가지 유형 데이터 정의 (lib/data/mbti-types.ts)\n  - 각 유형별 이름, 설명, 주요 특성 포함\n- MBTI 궁합 데이터 256개 생성 (lib/data/compatibility.ts)\n  - 16×16 모든 조합에 대한 궁합 점수 (0-100)\n  - 궁합 제목 및 상세 해설 텍스트\n- MBTI별 유명인/위인 데이터 80명 생성 (lib/data/celebrities.ts)\n  - 각 MBTI 유형별 5명씩 할당\n  - 이름, 설명, 카테고리 정보 포함\n- 중앙 데이터 관리 파일 생성 (lib/data/index.ts)\n  - 데이터 검증 함수 포함\n- 데이터 검증 스크립트 생성 (scripts/validate-data.ts)\n- 작업절차서 Step 2 체크리스트 완료\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(npx shadcn@latest add select)",
+      "Bash(npx shadcn@latest add:*)"
     ],
     "deny": [],
     "ask": []
