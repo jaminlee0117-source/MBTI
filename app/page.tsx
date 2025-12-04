@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { mbtiTypes } from "@/lib/data";
+import { mbtiTypes, getCompatibility, type Compatibility } from "@/lib/data";
 import {
   Select,
   SelectContent,
@@ -11,18 +11,30 @@ import {
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { CompatibilityResult } from "@/components/compatibility-result";
 
 export default function Home() {
   const [myMbti, setMyMbti] = useState<string>("");
   const [partnerMbti, setPartnerMbti] = useState<string>("");
+  const [result, setResult] = useState<Compatibility | null>(null);
 
   const handleCheckCompatibility = () => {
     if (!myMbti || !partnerMbti) {
       alert("두 MBTI를 모두 선택해주세요!");
       return;
     }
-    // TODO: Step 5에서 궁합 결과 표시 기능 구현
-    console.log("Check compatibility:", myMbti, partnerMbti);
+
+    // 궁합 데이터 조회
+    const compatibility = getCompatibility(myMbti, partnerMbti);
+    setResult(compatibility);
+
+    // 결과 섹션으로 스크롤
+    setTimeout(() => {
+      document.getElementById('result-section')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }, 100);
   };
 
   return (
@@ -97,6 +109,32 @@ export default function Home() {
               </Button>
             </CardContent>
           </Card>
+
+          {/* Compatibility Result Section */}
+          {result && (
+            <div id="result-section" className="mt-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+              <CompatibilityResult
+                myMbti={myMbti}
+                partnerMbti={partnerMbti}
+                compatibility={result}
+              />
+
+              {/* Reset Button */}
+              <div className="mt-6 text-center">
+                <Button
+                  onClick={() => {
+                    setResult(null);
+                    setMyMbti("");
+                    setPartnerMbti("");
+                  }}
+                  variant="outline"
+                  className="px-8"
+                >
+                  다시 검사하기 🔄
+                </Button>
+              </div>
+            </div>
+          )}
 
           {/* Info Section */}
           <div className="mt-8 text-center text-sm text-gray-600 dark:text-gray-400">
