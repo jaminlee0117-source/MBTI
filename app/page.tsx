@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { CompatibilityResult } from "@/components/compatibility-result";
 import { MBTISelector } from "@/components/mbti-selector";
 import { CelebrityList } from "@/components/celebrity-list";
+import { Footer } from "@/components/footer";
 
 export default function Home() {
   const [myMbti, setMyMbti] = useState<string>("");
@@ -33,8 +34,8 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 dark:from-gray-900 dark:via-purple-900 dark:to-blue-900">
-      <div className="container mx-auto px-4 py-8 md:py-16">
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 dark:from-gray-900 dark:via-purple-900 dark:to-blue-900 flex flex-col">
+      <div className="container mx-auto px-4 py-8 md:py-16 flex-1">
         {/* Header */}
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
@@ -132,23 +133,10 @@ export default function Home() {
               </div>
             </div>
           )}
-
-          {/* Info Section */}
-          <div className="mt-8 text-center text-sm text-gray-600 dark:text-gray-400">
-            <p>
-              💡 MBTI 유형을 모르신다면?{" "}
-              <a
-                href="https://www.16personalities.com/ko"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-purple-600 dark:text-purple-400 hover:underline font-medium"
-              >
-                무료 검사 하러 가기
-              </a>
-            </p>
-          </div>
         </div>
       </div>
+
+      <Footer />
     </div>
   );
 }

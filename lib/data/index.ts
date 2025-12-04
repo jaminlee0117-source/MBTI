@@ -2,6 +2,7 @@
 export { mbtiTypes, getMBTIType, type MBTIType } from './mbti-types';
 export { compatibilityData, getCompatibility, type Compatibility } from './compatibility';
 export { celebritiesByMBTI, getCelebrities, type Celebrity } from './celebrities';
+export { externalLinks, getLinksByCategory, getAllCategories, type ExternalLink } from './external-links';
 
 // MBTI 유형 목록 (드롭다운에서 사용)
 export const MBTI_LIST = [
