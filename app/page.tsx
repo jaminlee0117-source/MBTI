@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { getCompatibility, type Compatibility } from "@/lib/data";
+import { getCompatibility, getCelebrities, type Compatibility } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { CompatibilityResult } from "@/components/compatibility-result";
 import { MBTISelector } from "@/components/mbti-selector";
+import { CelebrityList } from "@/components/celebrity-list";
 
 export default function Home() {
   const [myMbti, setMyMbti] = useState<string>("");
@@ -100,6 +101,20 @@ export default function Home() {
                 partnerMbti={partnerMbti}
                 compatibility={result}
               />
+
+              {/* Celebrity Lists */}
+              <div className="mt-8 grid gap-6 md:grid-cols-2">
+                <CelebrityList
+                  mbtiType={myMbti}
+                  celebrities={getCelebrities(myMbti)}
+                  title={`${myMbti} 유명인들`}
+                />
+                <CelebrityList
+                  mbtiType={partnerMbti}
+                  celebrities={getCelebrities(partnerMbti)}
+                  title={`${partnerMbti} 유명인들`}
+                />
+              </div>
 
               {/* Reset Button */}
               <div className="mt-6 text-center">

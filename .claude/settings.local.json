@@ -18,7 +18,9 @@
       "Bash(git commit -m \"$(cat <<''EOF''\nfeat: Step 3 완료 - shadcn/ui 컴포넌트 설치\n\n- Select 컴포넌트 설치 (components/ui/select.tsx)\n- Button 컴포넌트 설치 (components/ui/button.tsx)\n- Card 컴포넌트 설치 (components/ui/card.tsx)\n- Badge 컴포넌트 설치 (components/ui/badge.tsx)\n- Tabs 컴포넌트 설치 (components/ui/tabs.tsx)\n- Progress 컴포넌트 설치 (components/ui/progress.tsx)\n- 모든 필수 컴포넌트 정상 설치 확인\n- 작업절차서 Step 3 체크리스트 완료\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
       "Bash(timeout /t 5 /nobreak)",
       "Bash(if exist \".next\" rmdir /s /q .next)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(taskkill:*)",
+      "Bash(git restore:*)"
     ],
     "deny": [],
     "ask": []
