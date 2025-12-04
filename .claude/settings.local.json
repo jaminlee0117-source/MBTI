@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git init:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\ndocs: MBTI 궁합 파인더 작업절차서 초안 작성\n\n- 9단계로 구성된 MVP 개발 절차서 생성\n- 각 단계별 체크리스트 및 완료 조건 정의\n- 사용자 승인 기반 단계별 진행 구조\n- 진척도 관리 가능한 체크박스 형식\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(npx create-next-app:*)",
+      "Bash(npx create-next-app@latest:*)",
+      "Bash(npx shadcn@latest init -y)",
+      "Bash(npx shadcn@latest init)",
+      "Bash(tree:*)",
+      "Bash(npm run dev:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nfeat: Step 1 완료 - Next.js 프로젝트 초기 설정\n\n- Next.js 16.0.7 + TypeScript 프로젝트 생성\n- Tailwind CSS v4 설정 완료\n- shadcn/ui 초기화 (New York 스타일, Neutral 컬러)\n- App Router 구조로 프로젝트 구성\n- 개발 서버 정상 동작 확인 (http://localhost:3000)\n- 작업절차서 Step 1 체크리스트 완료\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(npx tsx:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
