@@ -1,17 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { mbtiTypes, getCompatibility, type Compatibility } from "@/lib/data";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { getCompatibility, type Compatibility } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { CompatibilityResult } from "@/components/compatibility-result";
+import { MBTISelector } from "@/components/mbti-selector";
 
 export default function Home() {
   const [myMbti, setMyMbti] = useState<string>("");
@@ -51,57 +45,45 @@ export default function Home() {
         </div>
 
         {/* Main Content */}
-        <div className="max-w-2xl mx-auto">
+        <div className="max-w-4xl mx-auto">
           <Card className="shadow-xl">
-            <CardHeader>
+            <CardHeader className="text-center">
               <CardTitle className="text-2xl">MBTI 선택하기</CardTitle>
               <CardDescription>
                 각자의 MBTI 유형을 선택하고 궁합을 확인하세요
               </CardDescription>
             </CardHeader>
-            <CardContent className="space-y-6">
-              {/* My MBTI Select */}
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-700 dark:text-gray-200">
-                  내 MBTI
-                </label>
-                <Select value={myMbti} onValueChange={setMyMbti}>
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder="MBTI를 선택하세요" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {mbtiTypes.map((type) => (
-                      <SelectItem key={type.type} value={type.type}>
-                        {type.type} - {type.name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+            <CardContent className="space-y-8">
+              {/* My MBTI Selector */}
+              <MBTISelector
+                value={myMbti}
+                onChange={setMyMbti}
+                label="내 MBTI"
+              />
+
+              {/* Divider */}
+              <div className="relative">
+                <div className="absolute inset-0 flex items-center">
+                  <div className="w-full border-t border-gray-300 dark:border-gray-600" />
+                </div>
+                <div className="relative flex justify-center">
+                  <span className="bg-white dark:bg-gray-950 px-4 text-sm text-gray-500 dark:text-gray-400">
+                    AND
+                  </span>
+                </div>
               </div>
 
-              {/* Partner MBTI Select */}
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-700 dark:text-gray-200">
-                  상대방 MBTI
-                </label>
-                <Select value={partnerMbti} onValueChange={setPartnerMbti}>
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder="MBTI를 선택하세요" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {mbtiTypes.map((type) => (
-                      <SelectItem key={type.type} value={type.type}>
-                        {type.type} - {type.name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
+              {/* Partner MBTI Selector */}
+              <MBTISelector
+                value={partnerMbti}
+                onChange={setPartnerMbti}
+                label="상대방 MBTI"
+              />
 
               {/* Check Button */}
               <Button
                 onClick={handleCheckCompatibility}
-                className="w-full h-12 text-lg font-semibold"
+                className="w-full h-14 text-lg font-semibold"
                 size="lg"
                 disabled={!myMbti || !partnerMbti}
               >
